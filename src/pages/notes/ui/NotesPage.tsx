@@ -1,4 +1,5 @@
 import { NoteEditor } from '../../../features/edit-note/ui/NoteEditor'
+import { InstallApp } from '../../../features/install-app/ui/InstallApp'
 
 export function NotesPage() {
   return (
@@ -9,6 +10,7 @@ export function NotesPage() {
           <p className="eyebrow">Личные заметки</p>
           <h1>Моя заметка</h1>
         </div>
+        <InstallApp />
       </header>
       <NoteEditor />
     </main>

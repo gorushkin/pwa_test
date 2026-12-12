@@ -23,7 +23,9 @@ button, textarea { font: inherit; }
   gap: 32px;
 }
 
-.page-header { display: flex; align-items: center; gap: 16px; }
+.page-header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.install-button, .install-hint { margin-left: auto; }
+.install-hint { max-width: 290px; margin-top: 0; margin-bottom: 0; color: #69788d; font-size: 13px; }
 
 .brand-mark {
   width: 48px;
