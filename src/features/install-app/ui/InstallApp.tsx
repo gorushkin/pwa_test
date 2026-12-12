@@ -45,12 +45,20 @@ export function InstallApp() {
 
   if (installed) return null
 
+  if (!window.isSecureContext) {
+    return <p className="install-hint">Для установки на Android откройте приложение по HTTPS. Адрес компьютера в локальной сети с HTTP не подходит.</p>
+  }
+
   if (installPrompt) {
     return <button className="button button-secondary install-button" type="button" onClick={install}>Установить приложение</button>
   }
 
   if (ios) {
     return <p className="install-hint">Для установки откройте страницу в Safari, нажмите «Поделиться» → «На экран Домой».</p>
+  }
+
+  if (/Android/.test(navigator.userAgent)) {
+    return <p className="install-hint">В меню Chrome выберите «Установить приложение» или «Добавить на главный экран».</p>
   }
 
   return null
