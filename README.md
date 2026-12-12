@@ -1,32 +1,28 @@
-# React + TypeScript + Vite
+# Моя заметка
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Небольшое PWA-приложение с одной заметкой. Текст меняется в поле ввода; **Save** сохраняет его в `localStorage` текущего браузера, а **Reset** возвращает последнюю сохранённую версию. Несохранённые изменения пропадают при закрытии или обновлении страницы.
 
-Currently, two official plugins are available:
+## Запуск
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+pnpm install
+pnpm dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Для проверки PWA используйте production-сборку:
+
+```bash
+pnpm build
+pnpm preview
+```
+
+Откройте адрес preview в браузере. На телефоне нужен доступный по HTTPS адрес: service worker не регистрируется на обычном HTTP-адресе другого устройства. `localhost` подходит для проверки на том же устройстве.
+
+## Проверка офлайн-режима
+
+1. При включённой сети откройте production preview и дождитесь активации service worker в инструментах разработчика (Application → Service Workers).
+2. Введите текст и нажмите **Save**. Обновите страницу и убедитесь, что текст восстановился.
+3. Измените текст без сохранения и нажмите **Reset**: должен вернуться текст из шага 2.
+4. Отключите сеть, снова откройте приложение и повторите Save, Reset и обновление страницы.
+
+Данные хранятся только в этом браузере и не синхронизируются между устройствами.
